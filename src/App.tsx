@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { MotionConfig, motion } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { ScrollAnimator } from './components/ScrollAnimator';
+import { SoundToggle } from './components/SoundToggle';
+import { attachGlobalSoundListeners } from './lib/sound';
 import { useRoute } from './lib/router';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -54,6 +57,10 @@ export function App() {
     document.title = ROUTE_TITLES[path] ?? 'SmartSeas AI — Maritime AI & Fleet Intelligence';
   }, [path]);
 
+  useEffect(() => {
+    return attachGlobalSoundListeners();
+  }, []);
+
   const renderPage = () => {
     switch (path) {
       case '/':
@@ -102,10 +109,19 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#050505] text-white">
+      <div className="min-h-screen overflow-x-clip bg-[#050505] text-white">
+        <ScrollAnimator routeKey={path} />
         <Navbar />
-        <main>{renderPage()}</main>
+        <motion.main
+          key={path}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {renderPage()}
+        </motion.main>
         <Footer />
+        <SoundToggle />
       </div>
     </MotionConfig>
   );

@@ -26,9 +26,36 @@
 }
 
 html,
-body {
+body,
+#root {
   background-color: #050505;
   overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Global GPU-friendly on-appear scroll reveal animations */
+.ss-reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.ss-reveal.ss-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle ambient radar shimmer pulse */
+@keyframes sonarPulse {
+  0% { transform: scale(0.95); opacity: 0.55; }
+  70% { transform: scale(1.12); opacity: 0; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+.animate-sonar-pulse {
+  animation: sonarPulse 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
 h1,
@@ -60,6 +87,11 @@ h4,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ss-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
   *,
   *::before,
   *::after {
