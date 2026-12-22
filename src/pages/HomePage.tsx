@@ -158,20 +158,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 03 — Interactive Knowledge Fragmentation Network */}
-      <section className="bg-[#050505] py-20 sm:py-28">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
-          <div className="mx-auto max-w-[740px] text-center">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#C3FA08]">
-              The Problem
-            </span>
-            <h2 className="mt-3 font-display text-[clamp(2rem,4.2vw,3.3rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-white">
-              Your fleet has the information. SmartSeas helps connect it.
-            </h2>
-          </div>
-          <div className="mt-10">
-            <KnowledgeNetwork />
-          </div>
+      {/* 03 — Bright White Interactive Knowledge Blueprint */}
+      <section className="bg-[#050505] py-16 sm:py-24">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+          <KnowledgeNetwork />
         </div>
       </section>
 
