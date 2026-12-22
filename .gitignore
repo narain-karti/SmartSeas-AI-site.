@@ -1,0 +1,6 @@
+node_modules
+dist
+.vercel
+*.log
+.DS_Store
+SmartSeas_AI_Company_and_Website_Content_Dossier (1).docx

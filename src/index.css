@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #050505;
+  --color-surface-dark: #111111;
+  --color-charcoal: #292929;
+  --color-charcoal-deep: #1b1b1b;
+  --color-border-subtle: #333333;
+  --color-muted: #a5a5a5;
+  --color-muted-dark: #5e5e5e;
+  --color-lime: #c3fa08;
+  --color-lime-hover: #d4ff3c;
+  --color-paper: #ffffff;
+  --color-paper-soft: #f5f5f3;
+
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #050505;
+  color: #ffffff;
+  font-family: var(--font-sans);
+}
+
+html,
+body {
+  background-color: #050505;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle architectural grid/radar surface lines */
+.bg-radar-grid {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(195, 250, 8, 0.08) 0%, transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 72px 72px, 72px 72px;
+}
+
+/* Subtle monochrome maritime pattern echoing the reference hero texture */
+.hero-watermark {
+  background-image: radial-gradient(circle at 75% 42%, rgba(195, 250, 8, 0.09) 0%, rgba(5, 5, 5, 0) 48%);
+}
+
+/* Accessible focus ring matching lime accent */
+:focus-visible {
+  outline: 2px solid #c3fa08;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #292929;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c3fa08;
+}
